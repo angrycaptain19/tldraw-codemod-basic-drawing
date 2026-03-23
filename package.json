@@ -4,7 +4,7 @@
   "private": true,
   "description": "Test project using tldraw v4.0 patterns — basic drawing app with arrow labels and CSS customization",
   "dependencies": {
-    "tldraw": "4.0.0",
+    "tldraw": "^4.5.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },

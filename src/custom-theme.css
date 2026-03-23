@@ -1,44 +1,42 @@
 /*
  * Custom theme for the drawing app.
- * Uses OLD tldraw CSS variable names (without --tl- prefix).
- *
- * Migration target A-001: All these need --tl- prefix.
+ * Updated for tldraw v4.5 — CSS variables use --tl- prefix.
  */
 
 .tl-theme__light {
-  --color-background: #fafafa;
-  --color-text: #1a1a2e;
-  --color-muted-1: #e0e0e0;
-  --color-muted-2: #c0c0c0;
-  --color-primary: #3b82f6;
-  --color-selected: #2563eb;
-  --color-selected-contrast: #ffffff;
-  --color-warn: #f59e0b;
-  --color-low: #e5e5e5;
+  --tl-color-background: #fafafa;
+  --tl-color-text: #1a1a2e;
+  --tl-color-muted-1: #e0e0e0;
+  --tl-color-muted-2: #c0c0c0;
+  --tl-color-primary: #3b82f6;
+  --tl-color-selected: #2563eb;
+  --tl-color-selected-contrast: #ffffff;
+  --tl-color-warn: #f59e0b;
+  --tl-color-low: #e5e5e5;
 }
 
 .tl-theme__dark {
-  --color-background: #0f172a;
-  --color-text: #e2e8f0;
-  --color-muted-1: #334155;
-  --color-muted-2: #475569;
-  --color-primary: #60a5fa;
-  --color-selected: #3b82f6;
-  --color-selected-contrast: #ffffff;
-  --color-warn: #fbbf24;
-  --color-low: #1e293b;
+  --tl-color-background: #0f172a;
+  --tl-color-text: #e2e8f0;
+  --tl-color-muted-1: #334155;
+  --tl-color-muted-2: #475569;
+  --tl-color-primary: #60a5fa;
+  --tl-color-selected: #3b82f6;
+  --tl-color-selected-contrast: #ffffff;
+  --tl-color-warn: #fbbf24;
+  --tl-color-low: #1e293b;
 }
 
 .custom-toolbar {
-  font-family: var(--font-body);
-  padding: var(--space-4);
-  border-radius: var(--radius-3);
-  background: var(--color-background);
-  border: 1px solid var(--color-muted-1);
+  font-family: var(--tl-font-body);
+  padding: var(--tl-space-4);
+  border-radius: var(--tl-radius-3);
+  background: var(--tl-color-background);
+  border: 1px solid var(--tl-color-muted-1);
 }
 
 .custom-panel {
-  font-family: var(--font-mono);
-  padding: var(--space-2) var(--space-4);
-  color: var(--color-text);
+  font-family: var(--tl-font-mono);
+  padding: var(--tl-space-2) var(--tl-space-4);
+  color: var(--tl-color-text);
 }

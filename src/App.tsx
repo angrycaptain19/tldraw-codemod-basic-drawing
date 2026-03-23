@@ -3,29 +3,21 @@ import 'tldraw/tldraw.css'
 import './custom-theme.css'
 
 /**
- * Basic Drawing App — uses tldraw v4.0 patterns.
- *
- * Migration targets:
- * - A-001: CSS vars without --tl- prefix (in custom-theme.css)
- * - A-002: Arrow .props.text instead of .richText
- * - A-003: open-url event .url instead of .destinationUrl
- * - A-005: editor.inputs direct property access
- * - A-006: editor.spatialIndex usage
- * - A-007/A-008: cameraOptions/textOptions as direct props
+ * Basic Drawing App — migrated to tldraw v4.5.
  */
 
 function handleEditorMount(editor: Editor) {
-  // A-003: Using old .url property on open-url event
+  // A-003: open-url event uses .destinationUrl (renamed from .url in v4.0)
   editor.on('open-url', (event) => {
-    console.log('Opening URL:', event.url)
-    window.open(event.url, '_blank')
+    console.log('Opening URL:', event.destinationUrl)
+    window.open(event.destinationUrl, '_blank')
   })
 
-  // A-005: Direct property access on editor.inputs (deprecated in v4.3)
+  // A-005: Use getter methods on editor.inputs (deprecated direct access in v4.3)
   document.addEventListener('mousemove', () => {
-    const point = editor.inputs.currentPagePoint
-    const isShiftDown = editor.inputs.shiftKey
-    const isAltDown = editor.inputs.altKey
+    const point = editor.inputs.getCurrentPagePoint()
+    const isShiftDown = editor.inputs.getShiftKey()
+    const isAltDown = editor.inputs.getAltKey()
 
     if (isShiftDown) {
       console.log('Shift+move at', point.x, point.y)
@@ -35,31 +27,30 @@ function handleEditorMount(editor: Editor) {
     }
   })
 
-  // A-006: Using editor.spatialIndex (removed in v4.4)
+  // A-006: spatialIndex removed in v4.4 — methods are now on editor directly
   editor.on('pointer-up', () => {
-    const point = editor.inputs.currentPagePoint
-    const shapesAtPoint = editor.spatialIndex.getShapesAtPoint(point)
-    const topShape = editor.spatialIndex.getShapeAtPoint(point)
+    const point = editor.inputs.getCurrentPagePoint()
+    const shapesAtPoint = editor.getShapesAtPoint(point)
+    const topShape = editor.getShapeAtPoint(point)
     console.log('Shapes at click:', shapesAtPoint.length, 'top:', topShape?.id)
   })
 }
 
 function createArrowWithLabel(editor: Editor) {
-  // A-002: Using old .text property on arrow shapes
+  // A-002: Arrow shapes use richText instead of text (v4.0 breaking change)
   editor.createShape({
     type: 'arrow',
     props: {
-      text: 'Label on arrow',
+      richText: 'Label on arrow',
       start: { x: 100, y: 100 },
       end: { x: 300, y: 200 },
     },
   })
 
-  // Read arrow label using old property name
   const arrows = editor.getCurrentPageShapes().filter((s) => s.type === 'arrow')
   for (const arrow of arrows) {
     if (arrow.type === 'arrow') {
-      console.log('Arrow label:', arrow.props.text)
+      console.log('Arrow label:', arrow.props.richText)
     }
   }
 }
@@ -67,17 +58,19 @@ function createArrowWithLabel(editor: Editor) {
 export default function App() {
   return (
     <div style={{ position: 'fixed', inset: 0 }}>
-      {/* A-007, A-008: cameraOptions and textOptions as direct props */}
+      {/* A-007, A-008: cameraOptions/textOptions moved into options object (v4.4) */}
       <Tldraw
         onMount={handleEditorMount}
-        cameraOptions={{
-          isLocked: false,
-          wheelBehavior: 'zoom',
-          zoomSpeed: 1,
-          zoomSteps: [0.1, 0.25, 0.5, 1, 2, 4, 8],
-        }}
-        textOptions={{
-          maxAutoSize: 500,
+        options={{
+          camera: {
+            isLocked: false,
+            wheelBehavior: 'zoom',
+            zoomSpeed: 1,
+            zoomSteps: [0.1, 0.25, 0.5, 1, 2, 4, 8],
+          },
+          text: {
+            maxAutoSize: 500,
+          },
         }}
       />
     </div>
